@@ -1,0 +1,25 @@
+.section {
+  padding: 100px 0;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 50px;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.about-text strong {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+}
