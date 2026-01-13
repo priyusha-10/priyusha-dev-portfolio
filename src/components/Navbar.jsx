@@ -1,31 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import '../styles/Navbar.css';
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
+    { name: 'Certifications', href: '#certifications' }, // Added Certifications to nav
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <nav className="navbar">
       <div className="navbar-container container">
         <a href="#" className="logo">
-          Priyusha<span className="logo-accent">.dev</span>
+          SYS<span className="logo-accent">.ADMIN</span>
         </a>
 
         <div className={`nav-menu ${menuOpen ? 'active' : ''}`}>
@@ -40,7 +32,7 @@ const Navbar = () => {
             </a>
           ))}
           <a href="/resume/Priyusha_Chigurupati_Resume.pdf" target="_blank" className="nav-btn">
-            Resume
+            DOWNLOAD_RESUME
           </a>
         </div>
 
@@ -49,9 +41,7 @@ const Navbar = () => {
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >
-          <span className="bar"></span>
-          <span className="bar"></span>
-          <span className="bar"></span>
+          {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
       </div>
     </nav>

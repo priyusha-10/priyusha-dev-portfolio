@@ -1,17 +1,21 @@
 :root {
-  /* Colors */
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #2a2a2a;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --accent-primary: #646cff; /* Vite purple-ish */
-  --accent-secondary: #535bf2;
-  --accent-glow: rgba(100, 108, 255, 0.5);
+  /* AI/Terminal Theme Palette */
+  --bg-primary: #0b0c10; /* Deep dark blue/black */
+  --bg-secondary: #1f2833;
+  --bg-tertiary: #151b23;
+  
+  --text-primary: #66fcf1; /* Cyber Cyan */
+  --text-secondary: #c5c6c7;
+  --text-muted: #45a29e;
+  
+  --accent-primary: #66fcf1;
+  --accent-secondary: #45a29e;
+  --accent-glow: rgba(102, 252, 241, 0.3);
+  --border-color: #45a29e;
 
   /* Typography */
   --font-main: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-code: monospace;
+  --font-code: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
 
   /* Spacing */
   --spacing-sm: 0.5rem;
@@ -29,6 +33,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -39,6 +47,21 @@ body {
   overflow-x: hidden;
 }
 
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-secondary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -47,6 +70,7 @@ a {
 
 a:hover {
   color: var(--accent-primary);
+  text-shadow: 0 0 8px var(--accent-glow);
 }
 
 ul {
@@ -57,8 +81,9 @@ ul {
 
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
+  font-family: var(--font-code);
 }
 
 section {
@@ -79,7 +104,29 @@ section {
   font-size: 2.5rem;
   margin-bottom: var(--spacing-lg);
   text-align: center;
-  background: linear-gradient(to right, var(--accent-primary), #fff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-title::before {
+  content: "> ";
+  color: var(--accent-secondary);
+}
+
+.section-title::after {
+  content: " _";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Glitch Effect Utility (Optional usage) */
+.glitch {
+  position: relative;
 }
